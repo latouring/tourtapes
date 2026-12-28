@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Tour Tapes — Hear the show again</title>
-<meta name="description" content="Private board tapes for the people who made it.">
+<title>Tour Tapes — Coming soon</title>
+<meta name="description" content="Coming soon: private board tapes for the people who made it.">
 <style>
 :root{--bg:#111413;--card:#191d1c;--line:#2b312f;--ink:#f2f5f3;--mute:#9aa5a1;--mint:#bdf5c9}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
@@ -13,6 +13,10 @@ header b{color:var(--mint);letter-spacing:.04em}
 h1{font-size:clamp(40px,8vw,76px);line-height:1.05;margin:12px 0}
 h2{font-size:clamp(26px,4vw,38px);line-height:1.2;margin:88px 0 12px}
 p{color:var(--mute);max-width:640px}header p{margin:12px auto}
+.soon{display:inline-block;margin-top:18px;border:1px solid var(--mint);color:var(--mint);border-radius:40px;padding:5px 16px;font-size:13px;letter-spacing:.2em;text-transform:uppercase}
+a.ghost{display:inline-block;color:var(--ink);padding:13px 20px;text-decoration:none;margin-top:14px}
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.features h3{margin:0 0 8px;color:var(--mint)}.features ul{margin:0;padding-left:18px;color:var(--mute)}.features li{margin:6px 0}.features b{color:var(--ink);font-weight:600}
 a.cta{display:inline-block;background:var(--mint);color:#0d1a10;padding:13px 26px;border-radius:40px;font-weight:600;text-decoration:none;margin-top:14px}
 img{max-width:100%;height:auto;border-radius:16px;border:1px solid var(--line);display:block;margin:20px auto}
 .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
@@ -26,13 +30,13 @@ canvas{width:100%;height:90px;cursor:pointer;margin-top:12px}
 details{border-bottom:1px solid var(--line);padding:16px 0}summary{cursor:pointer;font-weight:600}
 footer{color:var(--mute);font-size:14px;padding:80px 0 40px}
 </style></head><body><main>
-<header><b>Tour Tapes</b><h1>Hear the show again.</h1>
+<header><b>Tour Tapes</b><br><span class="soon">Coming soon</span><h1>Hear the show again.</h1>
 <p>Private board tapes for the people who made it.</p>
-<a class="cta" href="#demo">Try the demo</a></header>
+<a class="cta" href="#demo">Get a sneak peek</a> <a class="ghost" href="#features">See what's coming</a></header>
 <img src="img/player.png" alt="Setlist, full-show waveform and level meters for a demo concert">
 
-<h2 id="demo">Did we keep the extra bar?</h2>
-<p>Press play, pick a song, then switch what you hear without losing your place. The band is made up and the music is synthesized, so expect test tones.</p>
+<h2 id="demo">A sneak peek.</h2>
+<p>Did we keep the extra bar? Press play, pick a song, then switch what you hear without losing your place. The band is made up and the music is synthesized, so expect test tones.</p>
 <div class="card">
 <small id="now">FOH mix</small><p id="title">Opening Night</p>
 <canvas id="wave" aria-hidden="true"></canvas>
@@ -43,11 +47,44 @@ footer{color:var(--mute);font-size:14px;padding:80px 0 40px}
 <small id="msg" aria-live="polite"></small>
 </div>
 
-<h2>Listen. Review. Share.</h2>
-<div class="three">
-<div class="card"><h3>Listen</h3><p>Play the full set in a browser or jump to a song.</p></div>
-<div class="card"><h3>Review</h3><p>Check a harmony with the vocals on their own, then hear it in the full mix. The engineer chooses which parts are included.</p></div>
-<div class="card"><h3>Share</h3><p>Send a private link with an expiry date and passcode. Streaming still lets a listener save audio, so share with people you trust.</p></div>
+<h2 id="features">What's coming.</h2>
+<div class="features">
+<div class="card"><h3>Listen</h3><ul>
+<li><b>The whole set in a browser</b>, with a setlist to jump to any song</li>
+<li><b>Switch mixes without losing your place:</b> front of house, vocals, band, audience or your own stems</li>
+<li><b>A/B two mixes</b> in sync on songs up to five minutes</li>
+<li><b>Loop a moment</b>, with full-show and zoomed waveforms</li>
+<li><b>Playlists and search</b> by artist, show, venue or mix</li>
+<li><b>Fits a phone screen</b></li></ul></div>
+<div class="card"><h3>Surround</h3><ul>
+<li><b>7.1.4 playback</b> on browsers that support Apple's format, with head tracking on compatible iPhone and AirPods</li>
+<li><b>Speaker view:</b> see how much each speaker is carrying</li>
+<li><b>Surround monitor:</b> check your own 5.1 to 7.1.4 WAV on headphones, solo a speaker and compare with stereo</li>
+<li>This is channel-based surround, not Dolby Atmos</li></ul></div>
+<div class="card"><h3>Review</h3><ul>
+<li><b>Timed comments</b> pinned to the moment and the mix</li>
+<li><b>Level meters and stereo field</b></li>
+<li><b>Spectrum and spectrogram</b></li>
+<li><b>Loudness, true peak and correlation</b></li>
+<li><b>Show and song stats</b> to compare mixes, with spreadsheet export</li></ul></div>
+<div class="card"><h3>Share</h3><ul>
+<li><b>Private links</b> with your choice of tracks</li>
+<li><b>Expiry date and optional passcode</b></li>
+<li><b>Comments, analyzer and MP3 downloads</b> on or off per link</li>
+<li><b>Revoke a link</b>, or bring an expired show back with a new one</li>
+<li><b>Offline copy</b> as a ZIP. Copies can't be expired or revoked</li></ul></div>
+<div class="card"><h3>Prepare</h3><ul>
+<li><b>Start from your exports:</b> a folder per show, including from Dropbox</li>
+<li><b>Year and tour folders</b>, reviewed before import</li>
+<li><b>Portfolio import</b> with custom stems</li>
+<li><b>Song markers from REAPER</b> or a spreadsheet, editable after</li>
+<li><b>Suggested song names</b> from a reference show</li>
+<li><b>Artist folders</b> to keep shows together</li></ul></div>
+<div class="card"><h3>Still in the works</h3><ul>
+<li><b>Hosted 5.1</b> with Apple spatial audio and head tracking</li>
+<li><b>A gentler headphone sound</b></li>
+<li><b>Playback that carries on</b> when an iPhone locks</li>
+<li><b>More places to keep your shows</b></li></ul></div>
 </div>
 
 <h2>Leave the question on the moment.</h2>
@@ -65,7 +102,8 @@ footer{color:var(--mute);font-size:14px;padding:80px 0 40px}
 <details><summary>Musical director: “Did the band come back in together?”</summary><p>Jump to the song, loop it and listen to the band.</p></details>
 <details><summary>Management: “Can I send this to the artist?”</summary><p>Ask for a private link with only the full mix, an expiry date and a passcode.</p></details>
 
-<footer>Tour Tapes is for listening back to a recorded concert, not for mixing or running tracks onstage.<br>
+<footer><b>Tour Tapes is coming soon.</b> Features and availability may change before release.<br>
+Tour Tapes is for listening back to a recorded concert, not for mixing or running tracks onstage.<br>
 Everything shown is a made-up show. Screenshots are from a desktop browser. The demo above is a simplified web preview, not the app.</footer>
 </main>
 <script>
