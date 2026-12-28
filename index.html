@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ShowPlayer — Hear the show again</title>
+<meta name="description" content="Private concert listening for the people who made it.">
+<style>
+:root{--bg:#111413;--card:#191d1c;--line:#2b312f;--ink:#f2f5f3;--mute:#9aa5a1;--mint:#bdf5c9}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:980px;margin:auto;padding:0 20px}
+header{text-align:center;padding:72px 0 32px}
+header b{color:var(--mint);letter-spacing:.04em}
+h1{font-size:clamp(40px,8vw,76px);line-height:1.05;margin:12px 0}
+h2{font-size:clamp(26px,4vw,38px);line-height:1.2;margin:88px 0 12px}
+p{color:var(--mute);max-width:640px}header p{margin:12px auto}
+a.cta{display:inline-block;background:var(--mint);color:#0d1a10;padding:13px 26px;border-radius:40px;font-weight:600;text-decoration:none;margin-top:14px}
+img{max-width:100%;height:auto;border-radius:16px;border:1px solid var(--line);display:block;margin:20px auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
+button{font:inherit;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:12px;padding:10px 16px;cursor:pointer}
+button[aria-pressed=true]{background:var(--mint);color:#0d1a10;border-color:var(--mint)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+canvas{width:100%;height:90px;cursor:pointer;margin-top:12px}
+#title{font-size:30px;margin:0;color:var(--ink)}input[type=range]{accent-color:var(--mint)}small{color:var(--mute)}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.three h3{margin:0;color:var(--mint)}.three p{margin:6px 0 0}
+details{border-bottom:1px solid var(--line);padding:16px 0}summary{cursor:pointer;font-weight:600}
+footer{color:var(--mute);font-size:14px;padding:80px 0 40px}
+</style></head><body><main>
+<header><b>ShowPlayer</b><h1>Hear the show again.</h1>
+<p>Private concert listening for the people who made it.</p>
+<a class="cta" href="#demo">Try the demo</a></header>
+<img src="img/player.png" alt="Setlist, full-show waveform and level meters for a demo concert">
+
+<h2 id="demo">Did we keep the extra bar?</h2>
+<p>Press play, pick a song, then switch what you hear without losing your place. The band is made up and the music is synthesized, so expect test tones.</p>
+<div class="card">
+<small id="now">FOH mix</small><p id="title">Opening Night</p>
+<canvas id="wave" aria-hidden="true"></canvas>
+<input id="seek" type="range" min="0" max="1000" value="0" aria-label="Position in the show" style="width:100%">
+<div class="row"><button id="play">Play</button><small id="time">0:00</small></div>
+<div class="row" id="mixes" role="group" aria-label="Listen to"></div>
+<div class="row" id="songs" role="group" aria-label="Setlist"></div>
+<small id="msg" aria-live="polite"></small>
+</div>
+
+<h2>Listen. Review. Share.</h2>
+<div class="three">
+<div class="card"><h3>Listen</h3><p>Play the full set in a browser or jump to a song.</p></div>
+<div class="card"><h3>Review</h3><p>Check a harmony with the vocals on their own, then hear it in the full mix. The engineer chooses which parts are included.</p></div>
+<div class="card"><h3>Share</h3><p>Send a private link with an expiry date and passcode. Streaming still lets a listener save audio, so share with people you trust.</p></div>
+</div>
+
+<h2>Leave the question on the moment.</h2>
+<p>With comments turned on, a note keeps its time and mix.</p>
+<img src="img/comments.png" alt="A comment at 2:57 asking whether to keep the extra bar before the last chorus">
+
+<h2>Look closer when you want to.</h2>
+<p>Spectrum, loudness and stereo correlation stay out of the way until you open them.</p>
+<img src="img/analyzer.png" alt="Spectrum, loudness history and stereo correlation">
+
+<h2>Pick your seat.</h2>
+<details><summary>Artist: “How did the new ending feel?”</summary><p>Open the show, tap the last song and listen.</p>
+<img src="img/phone.png" width="300" alt="The player in a phone-sized browser"></details>
+<details><summary>Audio engineer: “What was going on in that chorus?”</summary><p>Start with the front-of-house mix, check a stem, then open the analyzer.</p></details>
+<details><summary>Musical director: “Did the band come back in together?”</summary><p>Jump to the song, loop it and listen to the band.</p></details>
+<details><summary>Management: “Can I send this to the artist?”</summary><p>Ask for a private link with only the full mix, an expiry date and a passcode.</p></details>
+
+<footer>ShowPlayer is for listening back to a recorded concert, not for mixing or running tracks onstage.<br>
+Everything shown is a made-up show. Screenshots are from a desktop browser. The demo above is a simplified web preview, not the app.</footer>
+</main>
+<script>
+const PEAKS=[0.11, 0.1, 0.1, 0.11, 0.29, 0.2, 0.44, 0.62, 0.53, 0.65, 0.61, 0.34, 0.64, 0.75, 0.69, 0.79, 0.93, 0.8, 0.82, 0.86, 0.83, 0.66, 0.54, 0.6, 0.63, 0.59, 0.75, 0.88, 0.79, 0.77, 0.82, 0.8, 0.89, 0.67, 0.46, 0.28, 0.32, 0.1, 0.03, 0.1, 0.11, 0.09, 0.11, 0.34, 0.41, 0.54, 0.59, 0.53, 0.61, 0.48, 0.64, 0.59, 0.8, 0.97, 0.83, 0.88, 0.94, 0.76, 0.79, 0.62, 0.54, 0.6, 0.8, 0.87, 0.99, 0.87, 0.92, 0.75, 0.81, 0.72, 0.2, 0.14, 0.14, 0.08, 0.02, 0.11, 0.11, 0.09, 0.1, 0.11, 0.16, 0.4, 0.33, 0.61, 0.55, 0.77, 0.63, 0.63, 0.58, 0.6, 0.48, 0.77, 0.71, 0.82, 0.85, 0.82, 0.77, 0.89, 0.83, 0.62, 0.57, 0.78, 0.57, 0.89, 0.8, 0.89, 0.77, 0.84, 0.73, 0.83, 0.65, 0.46, 0.08, 0.13, 0.12, 0.08, 0.03, 0.11, 0.11, 0.1, 0.11, 0.17, 0.29, 0.55, 0.59, 0.52, 0.75, 0.59, 0.6, 0.58, 0.64, 0.61, 0.89, 0.97, 0.75, 0.95, 0.79, 0.8, 0.61, 0.59, 0.68, 0.86, 0.84, 0.84, 0.89, 1.0, 0.8, 0.84, 0.43, 0.06, 0.12, 0.14, 0.09, 0.03, 0.1, 0.11, 0.1, 0.1, 0.11, 0.33, 0.21, 0.57, 0.61, 0.53, 0.64, 0.62, 0.67, 0.68, 0.58, 0.65, 0.64, 0.9, 0.86, 0.71, 0.8, 0.77, 0.85, 0.56, 0.62, 0.66, 0.54, 0.54, 0.99, 0.77, 0.91, 0.82, 0.87, 0.8, 0.78, 0.36, 0.24, 0.16, 0.14, 0.07, 0.02, 0.11, 0.1, 0.1, 0.11, 0.11, 0.22, 0.37, 0.41, 0.63, 0.57, 0.69, 0.64, 0.56, 0.64, 0.61, 0.53, 0.59, 0.84, 0.9, 0.78, 0.88, 0.99, 0.82, 0.9, 0.93, 0.64, 0.57, 0.69, 0.6, 0.57, 0.66, 0.89, 0.77, 0.89, 0.91, 0.8, 0.76, 0.87, 0.69, 0.5, 0.12, 0.15, 0.12, 0.06, 0.01];
+const SONGS=[["Opening Night",0],["Harbor Lights",31],["Slow River",59],["Paper Maps",92],["Hold the Line",121],["Last Chorus",153]];
+const MIXES=[["FOH","foh"],["Vocals","vox"],["Band","band"],["Audience","audience"]];
+const $=id=>document.getElementById(id);
+const players=MIXES.map(m=>{const a=new Audio("audio/"+m[1]+".mp3");a.preload="metadata";a.onerror=()=>$("msg").textContent=m[0]+" could not load.";return a});
+let cur=0,playing=false;
+const length=()=>players[cur].duration||188;
+const clock=s=>Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");
+function start(){playing=true;$("play").textContent="Pause";players[cur].play().catch(e=>{if(e.name!=="AbortError"){stop();$("msg").textContent="Playback was blocked. Press Play again."}})}
+function stop(){playing=false;players[cur].pause();$("play").textContent="Play"}
+function seek(t){players[cur].currentTime=t;draw()}
+function choose(i){if(i===cur)return;const t=players[cur].currentTime;players[cur].pause();cur=i;players[i].currentTime=t;
+ [...$("mixes").children].forEach((b,n)=>b.setAttribute("aria-pressed",n===i));
+ $("now").textContent=i?MIXES[i][0]+" only":"FOH mix";if(playing)start();draw()}
+MIXES.forEach((m,i)=>{const b=document.createElement("button");b.textContent=m[0];b.setAttribute("aria-pressed",!i);b.onclick=()=>choose(i);$("mixes").append(b)});
+SONGS.forEach(s=>{const b=document.createElement("button");b.textContent=s[0];b.onclick=()=>{seek(s[1]);start()};$("songs").append(b)});
+players.forEach((a,i)=>{a.onended=()=>{if(i===cur)stop()};a.onpause=()=>{if(i===cur&&playing&&!a.ended)stop()}});
+$("play").onclick=()=>playing?stop():start();
+$("seek").oninput=()=>seek($("seek").value/1000*length());
+const c=$("wave");c.onclick=e=>seek(e.offsetX/c.clientWidth*length());
+function draw(){const t=players[cur].currentTime,d=length(),r=devicePixelRatio||1,w=c.width=c.clientWidth*r,h=c.height=c.clientHeight*r,g=c.getContext("2d");
+ PEAKS.forEach((p,i)=>{g.fillStyle=i/PEAKS.length<t/d?"#bdf5c9":"#3d4a44";const bar=Math.max(2,p*h);g.fillRect(i*w/PEAKS.length,(h-bar)/2,w/PEAKS.length*.6,bar)});
+ $("seek").value=t/d*1000;$("time").textContent=clock(t)+" / "+clock(d);
+ $("title").textContent=SONGS.filter(s=>s[1]<=t+.1).pop()[0]}
+setInterval(()=>playing&&draw(),200);addEventListener("resize",draw);draw();
+</script></body></html>
