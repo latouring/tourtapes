@@ -21,6 +21,8 @@ a.cta{display:inline-block;background:var(--mint);color:#0d1a10;padding:13px 26p
 img{max-width:100%;height:auto;border-radius:16px;border:1px solid var(--line);display:block;margin:20px auto}
 .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
 button{font:inherit;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:12px;padding:10px 16px;cursor:pointer}
+#mixes{display:grid;grid-template-columns:1.3fr repeat(3,1fr);grid-template-rows:auto auto;grid-auto-flow:column;gap:8px;margin-top:14px}
+#mixes button{padding:12px 6px}
 button[aria-pressed=true]{background:var(--mint);color:#0d1a10;border-color:var(--mint)}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
 canvas{width:100%;height:90px;cursor:pointer;margin-top:12px}
@@ -42,12 +44,13 @@ footer{color:var(--mute);font-size:14px;padding:80px 0 40px}
 <canvas id="wave" aria-hidden="true"></canvas>
 <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Position in the show" style="width:100%">
 <div class="row"><button id="play">Play</button><small id="time">0:00</small></div>
-<div class="row" id="mixes" role="group" aria-label="Listen to"></div>
+<div id="mixes" role="group" aria-label="Listen to"></div>
 <div class="row" id="songs" role="group" aria-label="Setlist"></div>
 <small id="msg" aria-live="polite"></small>
 </div>
 
 <h2 id="features">What's coming.</h2>
+<p>The full mix stays put on the left. Stems sit beside it, one tap away.</p>
 <div class="features">
 <div class="card"><h3>Listen</h3><ul>
 <li><b>The whole set in a browser</b>, with a setlist to jump to any song</li>
@@ -95,6 +98,43 @@ footer{color:var(--mute);font-size:14px;padding:80px 0 40px}
 <p>Spectrum, loudness and stereo correlation stay out of the way until you open them.</p>
 <img src="img/analyzer.png" alt="Spectrum, loudness history and stereo correlation">
 
+<h2>A new look.</h2>
+<p>Turn on the background and the playing stem paints the room behind the player.</p>
+<img src="img/background.png" alt="The player with a spectrogram of the vocal stem behind it">
+
+<h2>See the room.</h2>
+<p>Choose a surround file and watch where the level is, speaker by speaker.</p>
+<img src="img/surround.png" width="560" alt="Surround monitor showing speaker levels for a 7.1.4 file">
+
+<h2>On the drawing board.</h2>
+<p>Ideas we're exploring. They aren't built or promised.</p>
+<div class="features">
+<div class="card"><h3>Understand the show</h3><ul>
+<li><b>Insights</b> that tell you where to listen and why</li>
+<li><b>A post-show report</b> and song-by-song analysis</li>
+<li><b>The same song, night against night</b></li>
+<li><b>Compare with a reference</b> or with your past mixes</li>
+<li><b>Song names found</b> without a setlist</li></ul></div>
+<div class="card"><h3>Listen deeper</h3><ul>
+<li><b>Multitrack and stem listening</b> from FLAC or MP3, show by show. Listening only</li>
+<li><b>An Atmos check on iPhone</b> beside the stereo mix</li>
+<li><b>Blind A/B</b></li>
+<li><b>A virtual concert "Experience" mode</b></li></ul></div>
+<div class="card"><h3>Share your way</h3><ul>
+<li><b>Share Cards</b> with their own designs</li>
+<li><b>QR codes and tap-to-open cards</b></li>
+<li><b>Several named links per show</b>, and share just one section</li>
+<li><b>People, groups and roles</b></li>
+<li><b>Listening rooms</b></li></ul></div>
+<div class="card"><h3>Run your library</h3><ul>
+<li><b>Trash and restore</b> for shows and artists</li>
+<li><b>Rename anything</b> without touching the recordings</li>
+<li><b>Bounce straight from your DAW</b></li>
+<li><b>Your folders, other clouds or storage we manage</b></li>
+<li><b>Shared markers and timecode</b> with your recorder and console tools</li>
+<li><b>Measurement traces</b> linked to the venue</li></ul></div>
+</div>
+
 <h2>Pick your seat.</h2>
 <details><summary>Artist: “How did the new ending feel?”</summary><p>Open the show, tap the last song and listen.</p>
 <img src="img/phone.png" width="300" alt="The player in a phone-sized browser"></details>
@@ -104,14 +144,14 @@ footer{color:var(--mute);font-size:14px;padding:80px 0 40px}
 
 <footer><b>Tour Tapes is coming soon.</b> Features and availability may change before release.<br>
 Tour Tapes is for listening back to a recorded concert, not for mixing or running tracks onstage.<br>
-Everything shown is a made-up show. Screenshots are from a desktop browser. The demo above is a simplified web preview, not the app.</footer>
+Everything shown is a made-up show. Screenshots are from a development build in a desktop browser. The demo above is a simplified web preview, not the app.</footer>
 </main>
 <script>
-const PEAKS=[0.11, 0.1, 0.1, 0.11, 0.29, 0.2, 0.44, 0.62, 0.53, 0.65, 0.61, 0.34, 0.64, 0.75, 0.69, 0.79, 0.93, 0.8, 0.82, 0.86, 0.83, 0.66, 0.54, 0.6, 0.63, 0.59, 0.75, 0.88, 0.79, 0.77, 0.82, 0.8, 0.89, 0.67, 0.46, 0.28, 0.32, 0.1, 0.03, 0.1, 0.11, 0.09, 0.11, 0.34, 0.41, 0.54, 0.59, 0.53, 0.61, 0.48, 0.64, 0.59, 0.8, 0.97, 0.83, 0.88, 0.94, 0.76, 0.79, 0.62, 0.54, 0.6, 0.8, 0.87, 0.99, 0.87, 0.92, 0.75, 0.81, 0.72, 0.2, 0.14, 0.14, 0.08, 0.02, 0.11, 0.11, 0.09, 0.1, 0.11, 0.16, 0.4, 0.33, 0.61, 0.55, 0.77, 0.63, 0.63, 0.58, 0.6, 0.48, 0.77, 0.71, 0.82, 0.85, 0.82, 0.77, 0.89, 0.83, 0.62, 0.57, 0.78, 0.57, 0.89, 0.8, 0.89, 0.77, 0.84, 0.73, 0.83, 0.65, 0.46, 0.08, 0.13, 0.12, 0.08, 0.03, 0.11, 0.11, 0.1, 0.11, 0.17, 0.29, 0.55, 0.59, 0.52, 0.75, 0.59, 0.6, 0.58, 0.64, 0.61, 0.89, 0.97, 0.75, 0.95, 0.79, 0.8, 0.61, 0.59, 0.68, 0.86, 0.84, 0.84, 0.89, 1.0, 0.8, 0.84, 0.43, 0.06, 0.12, 0.14, 0.09, 0.03, 0.1, 0.11, 0.1, 0.1, 0.11, 0.33, 0.21, 0.57, 0.61, 0.53, 0.64, 0.62, 0.67, 0.68, 0.58, 0.65, 0.64, 0.9, 0.86, 0.71, 0.8, 0.77, 0.85, 0.56, 0.62, 0.66, 0.54, 0.54, 0.99, 0.77, 0.91, 0.82, 0.87, 0.8, 0.78, 0.36, 0.24, 0.16, 0.14, 0.07, 0.02, 0.11, 0.1, 0.1, 0.11, 0.11, 0.22, 0.37, 0.41, 0.63, 0.57, 0.69, 0.64, 0.56, 0.64, 0.61, 0.53, 0.59, 0.84, 0.9, 0.78, 0.88, 0.99, 0.82, 0.9, 0.93, 0.64, 0.57, 0.69, 0.6, 0.57, 0.66, 0.89, 0.77, 0.89, 0.91, 0.8, 0.76, 0.87, 0.69, 0.5, 0.12, 0.15, 0.12, 0.06, 0.01];
+const PEAKS=[0.18, 0.17, 0.17, 0.19, 0.28, 0.25, 0.43, 0.57, 0.52, 0.64, 0.64, 0.38, 0.59, 0.76, 0.65, 0.86, 0.86, 0.78, 0.83, 0.83, 0.79, 0.64, 0.55, 0.62, 0.6, 0.64, 0.74, 0.85, 0.81, 0.7, 0.78, 0.81, 0.87, 0.59, 0.58, 0.43, 0.49, 0.09, 0.03, 0.17, 0.19, 0.16, 0.19, 0.35, 0.36, 0.55, 0.53, 0.53, 0.6, 0.42, 0.66, 0.6, 0.72, 0.93, 0.81, 0.89, 0.93, 0.8, 0.88, 0.64, 0.58, 0.65, 0.69, 0.88, 0.96, 0.78, 0.91, 0.79, 0.75, 0.73, 0.35, 0.12, 0.12, 0.06, 0.02, 0.18, 0.19, 0.16, 0.17, 0.19, 0.2, 0.39, 0.37, 0.62, 0.57, 0.8, 0.68, 0.6, 0.61, 0.6, 0.49, 0.77, 0.74, 0.8, 0.87, 0.89, 0.84, 0.87, 0.87, 0.64, 0.6, 0.81, 0.59, 0.79, 0.84, 0.88, 0.77, 0.77, 0.73, 0.87, 0.63, 0.56, 0.06, 0.11, 0.11, 0.07, 0.02, 0.19, 0.18, 0.16, 0.18, 0.2, 0.27, 0.53, 0.52, 0.56, 0.73, 0.63, 0.63, 0.59, 0.62, 0.6, 0.88, 0.92, 0.7, 0.89, 0.74, 0.84, 0.58, 0.6, 0.69, 0.74, 0.89, 0.85, 0.89, 1.0, 0.82, 0.9, 0.52, 0.05, 0.11, 0.12, 0.08, 0.02, 0.17, 0.19, 0.17, 0.16, 0.18, 0.33, 0.28, 0.54, 0.61, 0.54, 0.57, 0.66, 0.64, 0.59, 0.61, 0.67, 0.63, 0.77, 0.87, 0.74, 0.84, 0.83, 0.86, 0.68, 0.66, 0.64, 0.55, 0.53, 0.95, 0.77, 0.76, 0.89, 0.82, 0.73, 0.88, 0.48, 0.4, 0.13, 0.12, 0.06, 0.02, 0.18, 0.17, 0.16, 0.19, 0.18, 0.29, 0.38, 0.4, 0.55, 0.56, 0.71, 0.57, 0.6, 0.64, 0.54, 0.58, 0.56, 0.86, 0.88, 0.78, 0.88, 0.99, 0.87, 0.86, 0.92, 0.64, 0.62, 0.69, 0.54, 0.61, 0.67, 0.78, 0.7, 0.92, 0.85, 0.8, 0.77, 0.79, 0.76, 0.63, 0.1, 0.12, 0.1, 0.05, 0.01];
 const SONGS=[["Opening Night",0],["Harbor Lights",31],["Slow River",59],["Paper Maps",92],["Hold the Line",121],["Last Chorus",153]];
-const MIXES=[["FOH","foh"],["Vocals","vox"],["Band","band"],["Audience","audience"]];
+const MIXES=[["FOH","foh"],["FOH + Crowd","foh-crowd"],["Vocals","vox"],["Drums","drums"],["Bass","bass"],["Keys","keys"],["Guitar","guitar"],["Audience","audience"]];
 const $=id=>document.getElementById(id);
-const players=MIXES.map(m=>{const a=new Audio("audio/"+m[1]+".mp3");a.preload="metadata";a.onerror=()=>$("msg").textContent=m[0]+" could not load.";return a});
+const players=MIXES.map(m=>{const a=new Audio("audio/"+m[1]+".mp3");a.preload="none";a.onerror=()=>$("msg").textContent=m[0]+" could not load.";return a});
 let cur=0,playing=false;
 const length=()=>players[cur].duration||188;
 const clock=s=>Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");
@@ -120,8 +160,8 @@ function stop(){playing=false;players[cur].pause();$("play").textContent="Play"}
 function seek(t){players[cur].currentTime=t;draw()}
 function choose(i){if(i===cur)return;const t=players[cur].currentTime;players[cur].pause();cur=i;players[i].currentTime=t;
  [...$("mixes").children].forEach((b,n)=>b.setAttribute("aria-pressed",n===i));
- $("now").textContent=i?MIXES[i][0]+" only":"FOH mix";if(playing)start();draw()}
-MIXES.forEach((m,i)=>{const b=document.createElement("button");b.textContent=m[0];b.setAttribute("aria-pressed",!i);b.onclick=()=>choose(i);$("mixes").append(b)});
+ $("now").textContent=i>1?MIXES[i][0]+" only":MIXES[i][0]+" mix";if(playing)start();draw()}
+MIXES.forEach((m,i)=>{const b=document.createElement("button");b.textContent=m[0];b.setAttribute("aria-pressed",!i);b.onclick=()=>choose(i);if(i<2)b.className="main";$("mixes").append(b)});
 SONGS.forEach(s=>{const b=document.createElement("button");b.textContent=s[0];b.onclick=()=>{seek(s[1]);start()};$("songs").append(b)});
 players.forEach((a,i)=>{a.onended=()=>{if(i===cur)stop()};a.onpause=()=>{if(i===cur&&playing&&!a.ended)stop()}});
 $("play").onclick=()=>playing?stop():start();
